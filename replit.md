@@ -2,6 +2,7 @@
 School registration and transfer platform. Specs are in docs/. Follow them exactly.
 - Stack, do not replace: Laravel API, PostgreSQL, React + Vite + React Router, Leaflet. Never use Node/Express for the backend.
 - One Laravel app: React lives in resources/js and is served by Laravel from the same origin and port.
+- The only app is the Laravel app in artifacts/school-registration. All backend and frontend code goes there. Do not create another app, API server or package.
 - Auth: Laravel Sanctum bearer tokens, stored in sessionStorage.
 - All status changes go through app/Services/ApplicationWorkflow.php inside DB::transaction.
 - UI: Arabic, RTL, IBM Plex Sans Arabic, primary #0F6E56. Match design/ when it exists.

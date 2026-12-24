@@ -12,7 +12,7 @@ paths = [ "/" ]
 localPort = 5000
 
 [services.development]
-run = "pnpm run build && php artisan serve --host=0.0.0.0 --port=5000"
+run = "pnpm run build && sh serve.sh"
 
 [services.production]
 build = [ "pnpm", "--filter", "@workspace/school-registration", "run", "build" ]
@@ -26,3 +26,4 @@ to = "/index.html"
 [services.env]
 PORT = "5000"
 BASE_PATH = "/"
+PHP_CLI_SERVER_WORKERS = "4"
