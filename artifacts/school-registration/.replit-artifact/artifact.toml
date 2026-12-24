@@ -15,13 +15,18 @@ localPort = 5000
 run = "pnpm run build && sh serve.sh"
 
 [services.production]
-build = [ "pnpm", "--filter", "@workspace/school-registration", "run", "build" ]
-serve = "static"
-publicDir = "artifacts/school-registration/dist/public"
 
-[[services.production.rewrites]]
-from = "/*"
-to = "/index.html"
+[services.production.build]
+args = ["sh", "artifacts/school-registration/build.sh"]
+
+[services.production.run]
+args = ["sh", "artifacts/school-registration/start.sh"]
+
+[services.production.run.env]
+PORT = "5000"
+
+[services.production.health.startup]
+path = "/api/health"
 
 [services.env]
 PORT = "5000"
