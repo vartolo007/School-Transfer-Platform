@@ -24,7 +24,7 @@ return new class extends Migration
             $table->id();
             $table->foreignId('application_id')->constrained('applications')->restrictOnDelete();
             $table->foreignId('user_id')->nullable()->constrained('users')->nullOnDelete();
-            $table->enum('from_status', $statuses);
+            $table->enum('from_status', $statuses)->nullable(); // null on first submission
             $table->enum('to_status', $statuses);
             $table->text('note');
             $table->timestamp('created_at')->useCurrent();
