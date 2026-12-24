@@ -7,7 +7,7 @@ The responses below are real, captured from one run on demo data. IDs will diffe
 
 ## Errors
 
-Shape: `{"message": "..."}`, plus `errors` (field => messages) on 422. Field messages from Laravel's validator are in English; `message` is Arabic.
+Shape: `{"message": "..."}`, plus `errors` (field => messages) on 422. All messages are in Arabic.
 
 | Code | Meaning |
 | --- | --- |
@@ -361,7 +361,7 @@ Response `201`:
 
 ## POST /applications (transfer)
 
-Needs an active enrollment in another school; `from_school` is taken from it. Documents are optional.
+Needs an active enrollment in another school; `from_school` is taken from it. `grade` must equal the current enrollment grade, otherwise 422. Documents are optional.
 
 Request:
 

@@ -3,9 +3,8 @@
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('portal');
-});
+// React Router handles every other path.
+Route::view('/{path?}', 'portal')->where('path', '^(?!(api|build|up|storage)(/|$)).*');
 
 Route::get('/api/health', function () {
     try {

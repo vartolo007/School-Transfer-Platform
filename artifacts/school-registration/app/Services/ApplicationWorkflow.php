@@ -53,6 +53,7 @@ class ApplicationWorkflow
                 } else {
                     abort_if($enrollment === null, 422, 'لا يوجد قيد نشط لهذا الطالب');
                     abort_if($enrollment->school_id === (int) $data['to_school_id'], 422, 'الطالب مقيد في هذه المدرسة');
+                    abort_if($enrollment->grade !== (int) $data['grade'], 422, 'يجب أن يكون النقل إلى صف الطالب الحالي');
                     $fromSchoolId = $enrollment->school_id;
                 }
 

@@ -1,47 +1,35 @@
-import { useEffect, useState } from 'react';
+import type { ReactNode } from 'react';
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router';
+import { AuthProvider, homeFor, useAuth } from './lib/auth';
+import type { Role } from './lib/types';
+import GuardianApplication from './pages/GuardianApplication';
+import GuardianHome from './pages/GuardianHome';
+import Login from './pages/Login';
+import NewApplication from './pages/NewApplication';
+import SchoolApplication from './pages/SchoolApplication';
+import SchoolHome from './pages/SchoolHome';
 
-function App() {
-  const [status, setStatus] = useState<string | null>(null);
-
-  useEffect(() => {
-    const controller = new AbortController();
-
-    void fetch('/api/health', {
-      headers: { Accept: 'application/json' },
-      signal: controller.signal,
-    })
-      .then(async (response) => {
-        if (!response.ok) {
-          throw new Error('Database health request failed.');
-        }
-
-        const health = (await response.json()) as {
-          ok?: boolean;
-          database?: string;
-        };
-
-        if (health.ok !== true || health.database !== 'pgsql') {
-          throw new Error('Database health response was unexpected.');
-        }
-
-        setStatus('قاعدة البيانات متصلة');
-      })
-      .catch(() => {
-        if (!controller.signal.aborted) {
-          setStatus('تعذر الاتصال بقاعدة البيانات');
-        }
-      });
-
-    return () => controller.abort();
-  }, []);
-
-  return (
-    <main className="status-page" dir="rtl" lang="ar">
-      <p className="status-message" role="status" aria-live="polite">
-        {status}
-      </p>
-    </main>
-  );
+function Only({ role, children }: { role: Role; children: ReactNode }) {
+  const { user } = useAuth();
+  if (!user) return <Navigate to="/login" replace />;
+  if (user.role !== role) return <Navigate to={homeFor(user)} replace />;
+  return children;
 }
 
-export default App;
+export default function App() {
+  return (
+    <AuthProvider>
+      <BrowserRouter>
+        <Routes>
+          <Route path="/login" element={<Login />} />
+          <Route path="/guardian" element={<Only role="guardian"><GuardianHome /></Only>} />
+          <Route path="/guardian/new" element={<Only role="guardian"><NewApplication /></Only>} />
+          <Route path="/guardian/applications/:id" element={<Only role="guardian"><GuardianApplication /></Only>} />
+          <Route path="/school" element={<Only role="school"><SchoolHome /></Only>} />
+          <Route path="/school/applications/:id" element={<Only role="school"><SchoolApplication /></Only>} />
+          <Route path="*" element={<Navigate to="/login" replace />} />
+        </Routes>
+      </BrowserRouter>
+    </AuthProvider>
+  );
+}

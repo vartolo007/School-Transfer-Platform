@@ -4,6 +4,7 @@ use Illuminate\Auth\AuthenticationException;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
+use Illuminate\Http\Exceptions\PostTooLargeException;
 use Illuminate\Http\Request;
 use Illuminate\Validation\ValidationException;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
@@ -29,6 +30,9 @@ return Application::configure(basePath: dirname(__DIR__))
             : null);
         $exceptions->render(fn (ValidationException $e, Request $request) => $request->is('api/*')
             ? response()->json(['message' => 'البيانات المدخلة غير صحيحة', 'errors' => $e->errors()], 422)
+            : null);
+        $exceptions->render(fn (PostTooLargeException $e, Request $request) => $request->is('api/*')
+            ? response()->json(['message' => 'حجم الملفات أكبر من المسموح'], 413)
             : null);
         $exceptions->render(fn (NotFoundHttpException $e, Request $request) => $request->is('api/*')
             ? response()->json(['message' => 'العنصر غير موجود'], 404)
