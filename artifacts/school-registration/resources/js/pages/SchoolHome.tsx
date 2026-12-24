@@ -18,14 +18,8 @@ export default function SchoolHome() {
   return (
     <PageLayout title={me.data?.school ? `مدرسة ${me.data.school.name}` : 'المدرسة'} wide>
       <ErrorMessage error={me.error ?? applications.error} />
-      <Card title="المقاعد">
-        {me.data ? (
-          <Table
-            columns={['الصف', 'السعة', 'المقيدون', 'المحجوزة', 'الشواغر']}
-            rows={(me.data.seats ?? []).map((s) => ({ key: s.grade, cells: [gradeName(s.grade), s.capacity, s.enrolled, s.reserved, s.free] }))}
-          />
-        ) : <p className="muted">جارٍ التحميل...</p>}
-      </Card>
+      <div className="split">
+      <div>
       <Card
         title="الطلبات"
         actions={
@@ -53,6 +47,18 @@ export default function SchoolHome() {
           />
         ) : <p className="muted">جارٍ التحميل...</p>}
       </Card>
+      </div>
+      <div>
+      <Card title="المقاعد">
+        {me.data ? (
+          <Table
+            columns={['الصف', 'السعة', 'المقيدون', 'المحجوزة', 'الشواغر']}
+            rows={(me.data.seats ?? []).map((s) => ({ key: s.grade, cells: [gradeName(s.grade), s.capacity, s.enrolled, s.reserved, s.free] }))}
+          />
+        ) : <p className="muted">جارٍ التحميل...</p>}
+      </Card>
+      </div>
+      </div>
     </PageLayout>
   );
 }

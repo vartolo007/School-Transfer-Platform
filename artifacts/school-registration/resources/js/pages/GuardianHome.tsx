@@ -19,11 +19,11 @@ export default function GuardianHome() {
     <PageLayout title="أبنائي وطلباتي">
       <ErrorMessage error={students.error ?? applications.error} />
       {loading && !students.error && <p className="muted">جارٍ التحميل...</p>}
-      {!loading && students.data!.map((student) => {
+      {!loading && <div className="grid-cards">{students.data!.map((student) => {
         const own = applications.data!.filter((a) => a.student.id === student.id);
         const open = own.some((a) => OPEN.includes(a.status));
         return (
-          <Card key={student.id} title={student.full_name}>
+          <Card key={student.id} title={student.full_name} className="folder">
             <p>
               {student.enrollment
                 ? `المدرسة الحالية: ${student.enrollment.school_name}، ${gradeName(student.enrollment.grade)}`
@@ -44,7 +44,7 @@ export default function GuardianHome() {
               : <ButtonLink to={`/guardian/new?student=${student.id}`}>{student.enrollment ? 'طلب نقل' : 'تسجيل في مدرسة'}</ButtonLink>}
           </Card>
         );
-      })}
+      })}</div>}
     </PageLayout>
   );
 }

@@ -4,6 +4,7 @@ import { useParams } from 'react-router';
 import { ApplicationSummary } from '../components/ApplicationInfo';
 import Button from '../components/Button';
 import Card from '../components/Card';
+import DocumentLane from '../components/DocumentLane';
 import ErrorMessage from '../components/ErrorMessage';
 import History from '../components/History';
 import PageLayout from '../components/PageLayout';
@@ -23,8 +24,10 @@ export default function SchoolApplication() {
       <ErrorMessage error={error} />
       {!data && !error && <p className="muted">جارٍ التحميل...</p>}
       {data && (
-        <>
+        <div className="split">
+          <div>
           <ApplicationSummary application={data} />
+          <DocumentLane application={data} />
           <Card title="بيانات الطالب">
             <dl className="facts">
               <dt>تاريخ الميلاد</dt><dd>{formatDate(data.student.birth_date)}</dd>
@@ -43,9 +46,12 @@ export default function SchoolApplication() {
               ))}
             </ul>
           </Card>
+          </div>
+          <div>
           <Actions key={data.id} application={data} onDone={reload} />
           <History items={data.history} />
-        </>
+          </div>
+        </div>
       )}
     </PageLayout>
   );

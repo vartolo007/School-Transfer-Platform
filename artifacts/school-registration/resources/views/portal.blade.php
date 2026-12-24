@@ -3,8 +3,8 @@
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <meta name="theme-color" content="#0F6E56">
-        <title>منصة التسجيل والنقل المدرسي</title>
+        <meta name="theme-color" content="#1C3A6E">
+        <title>مقعد | التسجيل والنقل المدرسي</title>
         <link rel="stylesheet" href="{{ asset('build/assets/main.css') }}?v={{ @filemtime(public_path('build/assets/main.css')) }}">
     </head>
     <body>

@@ -11,9 +11,12 @@ export default function PageLayout({ title, back, wide, children }: { title: str
     <>
       {user && (
         <header className="topbar">
-          <Link to={homeFor(user)} className="brand">التسجيل والنقل المدرسي</Link>
-          <span className="topbar-user">{user.name}</span>
-          <Button variant="secondary" onClick={() => void logout().catch(() => {}).then(() => navigate('/login'))}>تسجيل الخروج</Button>
+          <div className="topbar-inner">
+            <Link to={homeFor(user)} className="brand"><img src="/img/logo.png" alt="مقعد" /></Link>
+            {user.school && <span className="school-name">مدرسة {user.school.name}</span>}
+            <span className="topbar-user">{user.name}</span>
+            <Button variant="secondary" onClick={() => void logout().catch(() => {}).then(() => navigate('/login'))}>خروج</Button>
+          </div>
         </header>
       )}
       <main className={`page ${wide ? 'page-wide' : ''}`}>

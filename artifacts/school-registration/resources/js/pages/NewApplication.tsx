@@ -1,10 +1,11 @@
-import { CheckCircle2, CircleSlash, MapPin } from 'lucide-react';
+import { CheckCircle2, CircleSlash } from 'lucide-react';
 import { useEffect, useState, type FormEvent } from 'react';
 import { Navigate, useNavigate, useSearchParams } from 'react-router';
 import Button from '../components/Button';
 import Card from '../components/Card';
 import ErrorMessage from '../components/ErrorMessage';
 import PageLayout from '../components/PageLayout';
+import SchoolMap from '../components/SchoolMap';
 import { Badge } from '../components/StatusBadge';
 import { api, ApiError } from '../lib/api';
 import { distanceKm, fileProblem, gradeName, GRADES } from '../lib/format';
@@ -92,8 +93,9 @@ function NewForm({ student }: { student: Student }) {
         </label>
         {transfer && <p className="muted">النقل يكون إلى صف الطالب الحالي.</p>}
         <label>منطقة السكن
-          <select value={area.name} onChange={(e) => setArea(AREAS.find((a) => a.name === e.target.value)!)}>
+          <select value={area.name} onChange={(e) => setArea(AREAS.find((a) => a.name === e.target.value) ?? area)}>
             {AREAS.map((a) => <option key={a.name}>{a.name}</option>)}
+            {!AREAS.includes(area) && <option>{area.name}</option>}
           </select>
         </label>
       </Card>
@@ -108,8 +110,8 @@ function NewForm({ student }: { student: Student }) {
       )}
       {suggestions?.message && <Card><p>{suggestions.message}</p></Card>}
 
-      {/* The Leaflet map goes here in a later step. */}
-      <div className="map-placeholder" id="school-map"><MapPin size={20} aria-hidden="true" /> الخريطة تُضاف لاحقاً</div>
+      <SchoolMap home={area} schools={schools.data ?? []} selectedId={chosen} onPick={(p) => setArea({ name: 'موقع على الخريطة', ...p })} />
+      <p className="muted">اضغط على الخريطة لتحديد موقع السكن.</p>
 
       <Card title="المدارس حسب القرب">
         <ErrorMessage error={schools.error} />
