@@ -27,10 +27,3 @@ Route::get('/api/health', function () {
     }
 });
 
-Route::get('/__upload-config', function () {
-    return response()->json([
-        'upload_max_filesize' => ini_get('upload_max_filesize'),
-        'post_max_size' => ini_get('post_max_size'),
-        'php_cli_server_workers' => getenv('PHP_CLI_SERVER_WORKERS') ?: null,
-    ]);
-});

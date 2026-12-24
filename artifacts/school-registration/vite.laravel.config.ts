@@ -13,7 +13,7 @@ export default defineConfig({
     outDir: resolve(root, 'public/build'),
     emptyOutDir: true,
     rollupOptions: {
-      input: resolve(root, 'resources/js/app.tsx'),
+      input: resolve(root, 'resources/js/main.tsx'),
       output: {
         entryFileNames: 'assets/app.js',
         chunkFileNames: 'assets/[name].js',
