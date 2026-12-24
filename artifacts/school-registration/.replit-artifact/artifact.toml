@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "منصة التسجيل والنقل المدرسي"
+description = "مدخل أولي لمنصة التسجيل والنقل المدرسي، يقدّم صفحة عربية واحدة تُخدم من تطبيق Laravel."
+version = "1.0.0"
+id = "artifacts/school-registration"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 5000
+
+[services.development]
+run = "pnpm run build && php artisan serve --host=0.0.0.0 --port=5000"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/school-registration", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/school-registration/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "5000"
+BASE_PATH = "/"

@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#0F6E56">
+        <title>منصة التسجيل والنقل المدرسي</title>
+        <link rel="stylesheet" href="{{ asset('build/assets/app.css') }}">
+    </head>
+    <body>
+        <div id="root"></div>
+        <script type="module" src="{{ asset('build/assets/app.js') }}"></script>
+    </body>
+</html>
